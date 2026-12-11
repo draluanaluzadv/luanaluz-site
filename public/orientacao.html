@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orientação inicial: descubra o caminho para o seu caso | Luana Luz Advocacia Previdenciária</title>
+<meta name="description" content="Responda 3 perguntas rápidas, veja o que separar e continue a conversa pelo WhatsApp. Nada é guardado ou enviado até você clicar em continuar.">
+<link rel="canonical" href="https://luanaluz.adv.br/orientacao.html">
+<meta property="og:title" content="Orientação inicial: descubra o caminho para o seu caso | Luana Luz Advocacia Previdenciária">
+<meta property="og:description" content="Responda 3 perguntas rápidas, veja o que separar e continue a conversa pelo WhatsApp. Nada é guardado ou enviado até você clicar em continuar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Luana Luz Advocacia, início">
+      <img src="logo.png" alt="Luana Luz Advocacia">
+    </a>
+    <nav aria-label="Principal">
+      <a href="index.html#atuacao">Benefícios</a>
+      <a href="orientacao.html">Orientação</a>
+      <a href="como-funciona.html">Como funciona</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="artigos.html">Conteúdo</a>
+      <a class="btn" href="https://wa.me/5521991148753">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<main class="art">
+  <div class="wrap narrow">
+    <h1>Orientação inicial</h1>
+    <p class="sub">Três perguntas rápidas para você saber o que separar e seguir para a conversa. As respostas ficam só no seu aparelho: nada é enviado até você clicar no WhatsApp.</p>
+    <div class="quiz">
+      <div class="progress" aria-hidden="true"><div id="bar" style="width:25%"></div></div>
+      <div id="q1"><h2>Qual é o assunto?</h2><div class="opts"><button type="button" class="opt" data-b="bpc">BPC/LOAS</button><button type="button" class="opt" data-b="incapacidade">Auxílio por incapacidade (auxílio-doença)</button><button type="button" class="opt" data-b="acidente">Auxílio-acidente</button><button type="button" class="opt" data-b="aposentadoria">Aposentadoria</button><button type="button" class="opt" data-b="pensao">Pensão por morte</button><button type="button" class="opt" data-b="revisao">Revisão de benefício</button><button type="button" class="opt" data-b="outro">Outro assunto previdenciário</button></div></div>
+      <div id="q2" hidden><h2>Em que ponto você está?</h2><div class="opts">
+        <button type="button" class="opt">O INSS negou o pedido</button>
+        <button type="button" class="opt">O benefício foi cortado ou cessado</button>
+        <button type="button" class="opt">O pedido está em análise</button>
+        <button type="button" class="opt">Ainda não fiz o pedido</button>
+        <button type="button" class="opt">Já recebo, mas acho que o valor está errado</button>
+      </div><button type="button" class="linkbtn" id="back2">Voltar</button></div>
+      <div id="q3" hidden><h2>Como podemos te chamar?</h2><p class="sub">Opcional.</p>
+        <label class="lbl" for="nome">Seu primeiro nome</label>
+        <input id="nome" type="text" autocomplete="given-name" maxlength="40">
+        <div class="row"><button type="button" class="btn" id="go">Ver orientação</button><button type="button" class="linkbtn" id="back3">Voltar</button></div>
+      </div>
+      <div id="res" hidden>
+        <h2>Assunto: <span id="rt"></span></h2>
+        <p>Para a conversa inicial, vale já separar:</p>
+        <ul id="rl"></ul>
+        <p class="note">Esta orientação é geral e não substitui a análise do seu caso.</p>
+        <div class="row"><a class="btn" id="rw" href="https://wa.me/5521991148753">Continuar no WhatsApp</a><a class="btn ghost2" id="rp" href="#">Ler sobre este benefício</a></div>
+        <button type="button" class="linkbtn" id="restart">Recomeçar</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="mono.png" alt="" style="height:44px;width:auto;margin-bottom:10px;display:block">
+    <p><b>Luana Luz Sociedade Individual de Advocacia</b> · OAB/RJ 204.245</p>
+    <p class="fnav"><a href="index.html#atuacao">Benefícios</a> · <a href="orientacao.html">Orientação inicial</a> · <a href="como-funciona.html">Como funciona</a> · <a href="sobre.html">Sobre</a> · <a href="artigos.html">Conteúdo</a></p>
+    <p>Este site tem caráter exclusivamente informativo, em conformidade com o Código de Ética e Disciplina e o Provimento 205/2021 da OAB. O conteúdo não constitui consulta jurídica nem promessa de resultado. Cada caso exige análise individual.</p>
+  </div>
+</footer>
+<script>
+(function(){
+var D={"bpc": {"nome": "BPC/LOAS", "passos": ["Confira se o CadÚnico da família está atualizado.", "Separe documentos e comprovantes de renda de todos que moram na casa.", "Se for caso de deficiência, reúna laudos e exames recentes."], "pagina": "bpc-loas.html"}, "incapacidade": {"nome": "Auxílio por incapacidade (auxílio-doença)", "passos": ["Guarde laudos, exames e receitas, com data e assinatura.", "Peça o extrato CNIS para conferir as contribuições.", "Se houve perícia, guarde a carta do INSS com o resultado."], "pagina": "auxilio-por-incapacidade.html"}, "acidente": {"nome": "Auxílio-acidente", "passos": ["Reúna laudos que descrevam a sequela.", "Guarde a CAT, se foi acidente de trabalho.", "Separe cartas de benefícios por incapacidade que você já recebeu."], "pagina": "auxilio-acidente.html"}, "aposentadoria": {"nome": "Aposentadoria", "passos": ["Peça o extrato CNIS e confira vínculos e contribuições.", "Reúna carteira de trabalho e carnês.", "Se trabalhou em ambiente nocivo ou no campo, procure documentos desse período."], "pagina": "aposentadorias.html"}, "pensao": {"nome": "Pensão por morte", "passos": ["Separe a certidão de óbito e os documentos de quem pede.", "Reúna provas do casamento ou da união estável, se for o caso.", "Observe os prazos: pedir cedo faz diferença."], "pagina": "pensao-por-morte.html"}, "revisao": {"nome": "Revisão de benefício", "passos": ["Separe a carta de concessão do benefício.", "Peça o extrato CNIS.", "Reúna documentos de períodos que podem ter ficado de fora."], "pagina": "revisao-de-beneficio.html"}, "outro": {"nome": "Outro assunto previdenciário", "passos": ["Separe os documentos pessoais e a carta ou extrato do INSS.", "Anote datas e o que o INSS informou.", "Conte o caso com calma na conversa inicial."], "pagina": "como-funciona.html"}}, WA="https://wa.me/5521991148753", st={b:"",s:""};
+var $=function(i){return document.getElementById(i)};
+function show(n){["q1","q2","q3","res"].forEach(function(i){$(i).hidden=(i!==n)});$("bar").style.width=({q1:"25%",q2:"55%",q3:"80%",res:"100%"})[n];}
+document.querySelectorAll("#q1 .opt").forEach(function(b){b.addEventListener("click",function(){st.b=b.getAttribute("data-b");show("q2");});});
+document.querySelectorAll("#q2 .opt").forEach(function(b){b.addEventListener("click",function(){st.s=b.textContent;show("q3");});});
+$("back2").addEventListener("click",function(){show("q1")});
+$("back3").addEventListener("click",function(){show("q2")});
+$("go").addEventListener("click",function(){
+  var d=D[st.b], nome=$("nome").value.trim();
+  $("rt").textContent=d.nome;
+  $("rl").innerHTML=d.passos.map(function(p){return "<li>"+p+"</li>"}).join("");
+  $("rp").href=d.pagina;
+  var msg="Olá, Dra. Luana! Vim pelo site e gostaria de orientação sobre: "+d.nome+". Situação: "+st.s+"."+(nome?" Meu nome é "+nome+".":"");
+  $("rw").href=WA+"?text="+encodeURIComponent(msg);
+  show("res");
+});
+$("restart").addEventListener("click",function(){st={b:"",s:""};show("q1")});
+})();
+</script>
+</body>
+</html>
