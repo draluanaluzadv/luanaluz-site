@@ -518,6 +518,32 @@ open('como-funciona.html', 'w', encoding='utf-8').write(como_funciona_page())
 open('sobre.html', 'w', encoding='utf-8').write(sobre_page())
 open('orientacao.html', 'w', encoding='utf-8').write(orientacao_page())
 
+# ------------------------------------------------------------------ chamada "falar com atendente" (todas as páginas)
+WAT = WA + "?text=" + "Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20um%20atendente."
+BAR = f'''<div class="atend-bar"><div class="wrap"><span><b>Atendimento online para todo o Brasil.</b> Converse agora com um atendente e conte o seu caso.</span><a class="btn" href="{WAT}">Falar com um atendente</a></div></div>'''
+FLOAT = f'<a class="atend-float" href="{WAT}" aria-label="Falar com um atendente pelo WhatsApp"><span class="dot"></span>Falar com um atendente</a>'
+for f in [x for x in glob.glob('*.html') if x != 'index_base.html']:
+    h = open(f, encoding='utf-8').read()
+    h = h.replace('<a class="btn" href="%s">WhatsApp</a>' % WA, '<a class="btn" href="%s">Falar com atendente</a>' % WAT)
+    h = h.replace('Falar pelo WhatsApp', 'Falar com um atendente agora').replace('Contato pelo WhatsApp', 'Falar com um atendente').replace('Chamar no WhatsApp', 'Falar com um atendente')
+    h = h.replace('href="%s"' % WA, 'href="%s"' % WAT)
+    if 'atend-bar' not in h:
+        h = h.replace('</header>', '</header>\n' + BAR, 1)
+        h = h.replace('</body>', FLOAT + '\n</body>', 1)
+    open(f, 'w', encoding='utf-8').write(h)
+css2 = '''
+/* chamada atendente */
+.atend-bar{background:var(--accent);color:var(--accent-ink)}
+.atend-bar .wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:17px;text-align:center}
+.atend-bar .btn{background:var(--accent-ink);color:#fff;border-color:var(--accent-ink);padding:8px 18px;font-size:16px}
+.atend-float{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:15px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.atend-float:hover{filter:brightness(1.08)}
+.atend-float .dot{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media (max-width:600px){.atend-float{left:12px;right:12px;bottom:12px;justify-content:center}body{padding-bottom:76px}}
+'''
+open('style.css', 'a', encoding='utf-8').write(css2)
+
 urls = ["", "orientacao.html", "como-funciona.html", "sobre.html", "artigos.html"] + [b["slug"] + ".html" for b in BENEFICIOS] + [p["slug"] + ".html" for p in POSTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
     f'  <url><loc>{DOMAIN}/{u}</loc><lastmod>{TODAY_ISO}</lastmod></url>' for u in urls) + '\n</urlset>\n'

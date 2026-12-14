@@ -143,3 +143,13 @@ footer p+p{margin-top:8px}
 .ghost2{background:transparent;border:2px solid var(--accent-text);color:var(--accent-text)}
 #res ul{padding-left:22px;margin:10px 0}
 #res li{margin-bottom:8px}
+
+/* chamada atendente */
+.atend-bar{background:var(--accent);color:var(--accent-ink)}
+.atend-bar .wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:17px;text-align:center}
+.atend-bar .btn{background:var(--accent-ink);color:#fff;border-color:var(--accent-ink);padding:8px 18px;font-size:16px}
+.atend-float{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:15px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.atend-float:hover{filter:brightness(1.08)}
+.atend-float .dot{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media (max-width:600px){.atend-float{left:12px;right:12px;bottom:12px;justify-content:center}body{padding-bottom:76px}}
