@@ -47,7 +47,7 @@ nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decorati
 </style>
 <header><div class="wrap nav">
 <a class="brand" href="#topo" aria-label="Everway Global, início"><svg viewBox="0 0 380 195" aria-hidden="true"><use href="#sym"/></svg><span><b>EVERWAY</b><i>GLOBAL</i></span></a>
-<nav aria-label="Principal"><ul><li><a href="#servicos">Serviços</a></li><li><a href="#como">Como funciona</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#documentos">Documentos</a></li><li><a href="#faq">Perguntas</a></li></ul></nav>
+<nav aria-label="Principal"><ul><li><a href="#servicos">Serviços</a></li><li><a href="#como">Como funciona</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#documentos">Documentos</a></li><li><a href="#triagem">Triagem</a></li><li><a href="#faq">Perguntas</a></li></ul></nav>
 <a class="btn gold" href="#contato">Falar com atendente</a>
 </div></header>
 
@@ -283,6 +283,70 @@ details p{margin-top:14px;font-size:16px;opacity:.88;max-width:680px}
 .final h2{font-size:clamp(34px,4.6vw,58px);margin:18px auto 22px;max-width:760px}.final p{max-width:520px;margin:0 auto 38px;font-size:17px;opacity:.88}
 .final .num{margin-top:22px;font-size:14px;letter-spacing:.12em;opacity:.8}
 </style>
+<section class="sec" id="triagem"><div class="wrap">
+<div class="head"><div class="eyebrow">Triagem</div><h2>Triagem inicial de elegibilidade: EB-2 NIW</h2><p>Responda as perguntas para uma primeira análise do seu perfil. Ao final, o WhatsApp da equipe abre com as suas respostas já escritas. Esta triagem não é uma avaliação jurídica nem garante aprovação.</p></div>
+<form id="triagem-form" class="tform">
+<fieldset><legend>1. Seus dados de contato</legend>
+<label>Nome completo<input type="text" id="t-nome" required autocomplete="name"></label>
+<label>WhatsApp com DDD<input type="tel" id="t-tel" required placeholder="(00) 00000-0000" autocomplete="tel"></label>
+</fieldset>
+<fieldset><legend>2. Qual é a sua formação mais alta?</legend>
+<select id="t-formacao" required><option value="">Selecione</option><option>Doutorado</option><option>Mestrado</option><option>Graduação + 5 anos de experiência progressiva</option><option>Graduação apenas</option><option>Outra</option></select>
+</fieldset>
+<fieldset><legend>3. Qual é a sua área de atuação e quanto tempo de experiência nela?</legend>
+<input type="text" id="t-area" required placeholder="Ex.: engenharia, saúde, tecnologia, educação">
+<select id="t-exp" required><option value="">Tempo de experiência</option><option>Menos de 2 anos</option><option>De 2 a 5 anos</option><option>De 5 a 10 anos</option><option>Mais de 10 anos</option></select>
+</fieldset>
+<fieldset><legend>4. Quais destas provas você já tem? (marque as que se aplicam)</legend>
+<label class="opt"><input type="checkbox" name="t-crit" value="Diplomas ou certificados"> Diplomas ou certificados profissionais</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Cartas de referência"> Cartas de recomendação de especialistas</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Salário acima da média"> Salário acima da média da área</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Associação profissional"> Membro de associação profissional</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Prêmios ou reconhecimentos"> Prêmios ou reconhecimentos</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Publicações"> Publicações ou artigos científicos</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Avaliação de trabalho de terceiros"> Já avaliou trabalho de outros profissionais</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Contribuição original"> Contribuições originais relevantes</label>
+<label class="opt"><input type="checkbox" name="t-crit" value="Papel de destaque"> Papel de destaque em organização de relevo</label>
+</fieldset>
+<fieldset><legend>5. Você tem um projeto ou atividade que beneficie os EUA?</legend>
+<textarea id="t-projeto" required placeholder="Descreva em poucas linhas o seu trabalho e o benefício que ele traz para os EUA"></textarea>
+</fieldset>
+<fieldset><legend>6. Qual é a sua situação hoje?</legend>
+<select id="t-oferta" required><option value="">Selecione</option><option>Não tenho oferta e quero o NIW</option><option>Tenho oferta, avaliando NIW</option><option>Já fui negado ou tenho processo</option></select>
+</fieldset>
+<fieldset><legend>Privacidade</legend>
+<label class="opt"><input type="checkbox" id="t-consent" required> Concordo que a Everway Global use estes dados apenas para entrar em contato sobre a minha triagem, conforme a LGPD.</label>
+</fieldset>
+<button type="submit" class="tbtn">Enviar pelo WhatsApp</button>
+</form>
+</div>
+<style>
+.tform fieldset{border:1px solid #D4AF37;border-radius:10px;padding:18px;margin:0 0 16px;background:rgba(255,255,255,.03)}
+.tform legend{font-weight:600;padding:0 6px;font-size:15px;color:#F5EDE0}
+.tform label{display:block;margin:10px 0;font-size:15px;line-height:1.4}
+.tform label.opt{margin:8px 0}
+.tform input[type=text],.tform input[type=tel],.tform select,.tform textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #D4AF37;border-radius:8px;font:inherit;background:#0B1F3B;color:#F5EDE0;margin-top:6px}
+.tform textarea{min-height:90px}
+.tform input[type=checkbox]{margin-right:8px;accent-color:#D4AF37}
+.tbtn{width:100%;background:#D4AF37;color:#0B1F3B;border:0;border-radius:8px;padding:16px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+</style>
+</section>
+<script>
+document.getElementById('triagem-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var crit = Array.prototype.slice.call(document.querySelectorAll('input[name=t-crit]:checked')).map(function (c) { return c.value; });
+  var v = function (id) { return document.getElementById(id).value; };
+  var msg = 'Olá! Fiz a triagem EB-2 NIW no site.\n' +
+    'Nome: ' + v('t-nome') + '\n' +
+    'Formação: ' + v('t-formacao') + '\n' +
+    'Área: ' + v('t-area') + '\n' +
+    'Experiência na área: ' + v('t-exp') + '\n' +
+    'Provas que tenho: ' + (crit.length ? crit.join('; ') : 'nenhuma marcada') + '\n' +
+    'Projeto/benefício aos EUA: ' + v('t-projeto') + '\n' +
+    'Situação: ' + v('t-oferta');
+  window.open('https://wa.me/5521990177557?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+</script>
 <section class="final" id="contato"><div class="wrap"><div class="eyebrow">Contato</div>
 <h2>Seu futuro não tem fronteiras. Vamos começar?</h2>
 <p>Em breve você poderá contar para a gente o que quer realizar e receber orientação sobre o melhor caminho.</p>
