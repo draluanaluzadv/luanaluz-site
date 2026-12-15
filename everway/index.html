@@ -284,20 +284,27 @@ details p{margin-top:14px;font-size:16px;opacity:.88;max-width:680px}
 .final .num{margin-top:22px;font-size:14px;letter-spacing:.12em;opacity:.8}
 </style>
 <section class="sec" id="triagem"><div class="wrap">
-<div class="head"><div class="eyebrow">Triagem</div><h2>Triagem inicial de elegibilidade: EB-2 NIW</h2><p>Responda as perguntas para uma primeira análise do seu perfil. Ao final, o WhatsApp da equipe abre com as suas respostas já escritas. Esta triagem não é uma avaliação jurídica nem garante aprovação.</p></div>
+<div class="head"><div class="eyebrow">Triagem</div><h2>Triagem detalhada de elegibilidade: EB-2 NIW</h2><p>Responda com calma. Quanto mais detalhes, melhor a primeira análise do seu perfil. Ao final, o WhatsApp da equipe abre com as suas respostas já escritas. Esta triagem não é uma avaliação jurídica nem garante aprovação.</p></div>
 <form id="triagem-form" class="tform">
+
 <fieldset><legend>1. Seus dados de contato</legend>
 <label>Nome completo<input type="text" id="t-nome" required autocomplete="name"></label>
 <label>WhatsApp com DDD<input type="tel" id="t-tel" required placeholder="(00) 00000-0000" autocomplete="tel"></label>
+<label>E-mail<input type="email" id="t-email" autocomplete="email"></label>
 </fieldset>
-<fieldset><legend>2. Qual é a sua formação mais alta?</legend>
-<select id="t-formacao" required><option value="">Selecione</option><option>Doutorado</option><option>Mestrado</option><option>Graduação + 5 anos de experiência progressiva</option><option>Graduação apenas</option><option>Outra</option></select>
+
+<fieldset><legend>2. Formação</legend>
+<label>Maior grau concluído<select id="t-formacao" required><option value="">Selecione</option><option>Doutorado</option><option>Mestrado</option><option>Graduação + 5 anos de experiência progressiva</option><option>Graduação apenas</option><option>Outra</option></select></label>
+<label>Curso e instituição<input type="text" id="t-curso" required placeholder="Ex.: Engenharia Civil, USP"></label>
 </fieldset>
-<fieldset><legend>3. Qual é a sua área de atuação e quanto tempo de experiência nela?</legend>
-<input type="text" id="t-area" required placeholder="Ex.: engenharia, saúde, tecnologia, educação">
-<select id="t-exp" required><option value="">Tempo de experiência</option><option>Menos de 2 anos</option><option>De 2 a 5 anos</option><option>De 5 a 10 anos</option><option>Mais de 10 anos</option></select>
+
+<fieldset><legend>3. Experiência profissional</legend>
+<label>Área de atuação<input type="text" id="t-area" required placeholder="Ex.: engenharia, saúde, tecnologia, educação"></label>
+<label>Tempo de experiência na área<select id="t-exp" required><option value="">Selecione</option><option>Menos de 2 anos</option><option>De 2 a 5 anos</option><option>De 5 a 10 anos</option><option>Mais de 10 anos</option></select></label>
+<label>Cargo atual e empresa ou instituição<input type="text" id="t-cargo" placeholder="Ex.: Pesquisadora sênior, Laboratório X"></label>
 </fieldset>
-<fieldset><legend>4. Quais destas provas você já tem? (marque as que se aplicam)</legend>
+
+<fieldset><legend>4. Provas que você já tem (marque as que se aplicam)</legend>
 <label class="opt"><input type="checkbox" name="t-crit" value="Diplomas ou certificados"> Diplomas ou certificados profissionais</label>
 <label class="opt"><input type="checkbox" name="t-crit" value="Cartas de referência"> Cartas de recomendação de especialistas</label>
 <label class="opt"><input type="checkbox" name="t-crit" value="Salário acima da média"> Salário acima da média da área</label>
@@ -308,12 +315,36 @@ details p{margin-top:14px;font-size:16px;opacity:.88;max-width:680px}
 <label class="opt"><input type="checkbox" name="t-crit" value="Contribuição original"> Contribuições originais relevantes</label>
 <label class="opt"><input type="checkbox" name="t-crit" value="Papel de destaque"> Papel de destaque em organização de relevo</label>
 </fieldset>
-<fieldset><legend>5. Você tem um projeto ou atividade que beneficie os EUA?</legend>
-<textarea id="t-projeto" required placeholder="Descreva em poucas linhas o seu trabalho e o benefício que ele traz para os EUA"></textarea>
+
+<fieldset><legend>5. Publicações e reconhecimento</legend>
+<label>Quantidade de publicações ou artigos<select id="t-pub"><option value="">Selecione</option><option>Nenhuma</option><option>De 1 a 5</option><option>De 6 a 20</option><option>Mais de 20</option></select></label>
+<label>Prêmios, certificações ou reconhecimentos (se houver)<textarea id="t-premios" placeholder="Liste brevemente"></textarea></label>
 </fieldset>
-<fieldset><legend>6. Qual é a sua situação hoje?</legend>
-<select id="t-oferta" required><option value="">Selecione</option><option>Não tenho oferta e quero o NIW</option><option>Tenho oferta, avaliando NIW</option><option>Já fui negado ou tenho processo</option></select>
+
+<fieldset><legend>6. Atividade proposta nos EUA</legend>
+<label>Qual trabalho você pretende fazer nos EUA?<textarea id="t-projeto" required placeholder="Descreva o trabalho, o projeto ou a pesquisa em poucas linhas"></textarea></label>
+<label>Por que esse trabalho é importante para os EUA? (setor, impacto, dados)<textarea id="t-beneficio" required placeholder="Ex.: impacto no setor, tecnologia estratégica, saúde pública, dados ou estatísticas que ajudem a explicar"></textarea></label>
 </fieldset>
+
+<fieldset><legend>7. Como você já avança esse trabalho</legend>
+<label>Passos já dados (projetos, parcerias, financiamento, colaborações, contratos)<textarea id="t-passos" required placeholder="Liste o que já foi feito e o que está em andamento"></textarea></label>
+<label>Quais são os próximos 1 a 2 anos do seu plano nos EUA?<textarea id="t-plano" placeholder="Metas, colaborações ou empresa que pretende criar"></textarea></label>
+</fieldset>
+
+<fieldset><legend>8. Oferta de emprego e prazo</legend>
+<label>Situação em relação à oferta de emprego<select id="t-oferta" required><option value="">Selecione</option><option>Não tenho oferta e quero o NIW</option><option>Tenho oferta, avaliando NIW</option><option>Já tenho processo de green card com oferta</option></select></label>
+<label>Prazo que você deseja<select id="t-prazo"><option value="">Selecione</option><option>Menos de 6 meses</option><option>De 6 a 12 meses</option><option>Mais de 12 meses</option></select></label>
+</fieldset>
+
+<fieldset><legend>9. Situação imigratória atual</legend>
+<label>Onde você está hoje<select id="t-local" required><option value="">Selecione</option><option>No Brasil</option><option>Fora do Brasil e fora dos EUA</option><option>Nos EUA com visto de estudante (F-1 ou similar)</option><option>Nos EUA com outro visto de trabalho</option><option>Nos EUA com green card</option></select></label>
+<label>Já teve visto negado ou petição anterior?<select id="t-negado"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Não sei dizer</option></select></label>
+</fieldset>
+
+<fieldset><legend>10. Observações</legend>
+<label>Algo mais que devemos saber?<textarea id="t-obs" placeholder="Opcional"></textarea></label>
+</fieldset>
+
 <fieldset><legend>Privacidade</legend>
 <label class="opt"><input type="checkbox" id="t-consent" required> Concordo que a Everway Global use estes dados apenas para entrar em contato sobre a minha triagem, conforme a LGPD.</label>
 </fieldset>
@@ -325,7 +356,7 @@ details p{margin-top:14px;font-size:16px;opacity:.88;max-width:680px}
 .tform legend{font-weight:600;padding:0 6px;font-size:15px;color:#F5EDE0}
 .tform label{display:block;margin:10px 0;font-size:15px;line-height:1.4}
 .tform label.opt{margin:8px 0}
-.tform input[type=text],.tform input[type=tel],.tform select,.tform textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #D4AF37;border-radius:8px;font:inherit;background:#0B1F3B;color:#F5EDE0;margin-top:6px}
+.tform input[type=text],.tform input[type=tel],.tform input[type=email],.tform select,.tform textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #D4AF37;border-radius:8px;font:inherit;background:#0B1F3B;color:#F5EDE0;margin-top:6px}
 .tform textarea{min-height:90px}
 .tform input[type=checkbox]{margin-right:8px;accent-color:#D4AF37}
 .tbtn{width:100%;background:#D4AF37;color:#0B1F3B;border:0;border-radius:8px;padding:16px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
@@ -335,15 +366,26 @@ details p{margin-top:14px;font-size:16px;opacity:.88;max-width:680px}
 document.getElementById('triagem-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var crit = Array.prototype.slice.call(document.querySelectorAll('input[name=t-crit]:checked')).map(function (c) { return c.value; });
-  var v = function (id) { return document.getElementById(id).value; };
-  var msg = 'Olá! Fiz a triagem EB-2 NIW no site.\n' +
+  var v = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+  var msg = 'Olá! Fiz a triagem detalhada EB-2 NIW no site.\n' +
     'Nome: ' + v('t-nome') + '\n' +
-    'Formação: ' + v('t-formacao') + '\n' +
+    'E-mail: ' + v('t-email') + '\n' +
+    'Formação: ' + v('t-formacao') + ' - ' + v('t-curso') + '\n' +
     'Área: ' + v('t-area') + '\n' +
-    'Experiência na área: ' + v('t-exp') + '\n' +
+    'Experiência: ' + v('t-exp') + '\n' +
+    'Cargo atual: ' + v('t-cargo') + '\n' +
     'Provas que tenho: ' + (crit.length ? crit.join('; ') : 'nenhuma marcada') + '\n' +
-    'Projeto/benefício aos EUA: ' + v('t-projeto') + '\n' +
-    'Situação: ' + v('t-oferta');
+    'Publicações: ' + v('t-pub') + '\n' +
+    'Prêmios: ' + v('t-premios') + '\n' +
+    'Trabalho nos EUA: ' + v('t-projeto') + '\n' +
+    'Benefício aos EUA: ' + v('t-beneficio') + '\n' +
+    'Passos já dados: ' + v('t-passos') + '\n' +
+    'Próximos 1-2 anos: ' + v('t-plano') + '\n' +
+    'Oferta de emprego: ' + v('t-oferta') + '\n' +
+    'Prazo: ' + v('t-prazo') + '\n' +
+    'Onde está hoje: ' + v('t-local') + '\n' +
+    'Visto negado antes: ' + v('t-negado') + '\n' +
+    'Observações: ' + v('t-obs');
   window.open('https://wa.me/5521990177557?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 });
 </script>
